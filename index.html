@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor Staffing | Recruiting workspace</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+
+<body>
+  <div id="sidebar" class="chrome" hidden>
+    <header class="topbar">
+      <a class="brand" href="#overview"><span class="mark" aria-hidden="true">H</span><span>Harbor Staffing</span></a>
+      <details class="account" id="account">
+        <summary><span class="avatar" id="initials" aria-hidden="true"></span><span id="username"></span><span
+            class="account-chevron" aria-hidden="true"></span></summary>
+        <div class="account-panel"><strong id="account-name"></strong><small id="account-context">Signed-in
+            account</small><button id="logout" type="button">Sign out</button></div>
+      </details>
+    </header>
+    <nav aria-label="Workspace">
+      <button data-page="overview">Overview</button>
+      <button data-page="candidates">Candidates</button>
+      <button data-page="pipeline">Pipeline</button>
+      <button data-page="followups">Follow-ups</button>
+      <button data-page="reports">Reports</button>
+      <button data-page="daily">Daily Report</button>
+    </nav>
+  </div>
+  <main id="workspace" hidden>
+    <header class="page-header">
+      <div>
+        <h1 id="title"></h1>
+        <p id="subtitle"></p>
+      </div>
+      <button id="add" class="primary">＋ Add candidate</button>
+    </header>
+    <div id="notice" role="status" hidden></div>
+    <section id="metrics" class="metrics" aria-label="Workspace summary"></section>
+    <section id="overview" class="overview" aria-label="Recruiting overview" hidden></section>
+    <div class="surface" id="data-surface">
+      <section id="toolbar" class="toolbar" aria-label="Filters">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search"
+            placeholder="Search name, role, skill or contact…" aria-label="Search candidates"></label>
+        <div id="filters" class="filters" aria-label="Follow-up status"></div>
+        <label id="stage-filter-label" hidden>Stage <select id="stage-filter"></select></label>
+      </section>
+      <div id="content"></div>
+    </div>
+  </main>
+  <main id="signin" class="signin" hidden>
+    <form id="login" class="login-card">
+      <div class="brand"><span class="mark" aria-hidden="true">H</span> Harbor Staffing</div>
+      <h1>Sign in</h1>
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" role="alert" hidden></p>
+      <button class="primary">Sign in</button>
+    </form>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="candidate-form">
+      <header>
+        <h2 id="editor-title">Candidate</h2><button type="button" id="close" aria-label="Close">×</button>
+      </header>
+      <div class="form-grid">
+        <label>Full name<input name="name" required maxlength="300"></label>
+        <label>Target role<input name="role" maxlength="300"></label>
+        <label>Email<input name="email" type="email" maxlength="300"></label>
+        <label>Phone<input name="phone" type="tel" maxlength="300"></label>
+        <label>LinkedIn URL<input name="linkedin" type="url" maxlength="300"></label>
+        <label>Location<input name="location" maxlength="300"></label>
+        <label>Stage<select name="stage"></select></label>
+        <label>Follow-up date<input name="follow_date" type="date"></label>
+        <label class="full">Skills<input name="skills" maxlength="300"></label>
+        <label class="full">Next action<input name="next_action" maxlength="300"></label>
+        <label class="full">Notes<textarea name="notes" rows="3" maxlength="4000"></textarea></label>
+        <div id="contacts" class="full links"></div>
+        <div id="resume-panel" class="full">
+          <label>Resume <span class="muted">(PDF or DOCX, up to 8 MB)</span><input name="resume" type="file"
+              accept=".pdf,.docx"></label>
+          <div id="download"></div>
+        </div>
+      </div>
+      <p id="editor-error" role="alert" hidden></p>
+      <footer><button type="button" id="cancel">Cancel</button><button class="primary" id="save">Save candidate</button>
+      </footer>
+    </form>
+  </dialog>
+</body>
+
+</html>
